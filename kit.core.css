@@ -1,0 +1,84 @@
+/* Shared style kit for Thomas's apps (Tempo, Pitch, Verse, Later).
+ * This copy is trimmed to tokens, fonts and base rules: Later has its own buttons, chips and fields, so the kit's component classes are left out.
+ * Tokens, bundled fonts and the common components. An app links this file first, then adds its own stylesheet.
+ * Each app picks its accent with <html data-accent="...">; the default is teal. Light and dark follow the system. */
+
+/* Bundled fonts: the apps work offline */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+
+/* Tokens: light */
+:root {
+  --bg: #eef3f3;
+  --surface: #ffffff;
+  --surface-2: #e3ebec;
+  --line: #cbd9db;
+  --fg: #14262b;
+  --muted: #52696f;
+  --accent: #11766a;
+  --on-accent: #ffffff;
+  --band: rgba(17, 118, 106, 0.09);
+  --band-strong: rgba(17, 118, 106, 0.20);
+  --warm: #94632a;
+  --good: #14855a;
+  --warn: #b27500;
+  --bad: #c4402f;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+/* Tokens: dark, from the system setting unless the app forces light with data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1518;
+    --surface: #162126;
+    --surface-2: #1e2d33;
+    --line: #29393f;
+    --fg: #e5eef0;
+    --muted: #92a8ae;
+    --accent: #7fd1c0;
+    --on-accent: #0a1518;
+    --band: rgba(127, 209, 192, 0.10);
+    --band-strong: rgba(127, 209, 192, 0.22);
+    --warm: #e0b585;
+    --good: #5fd6a0;
+    --warn: #f0c75e;
+    --bad: #ff7a6b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1518; --surface: #162126; --surface-2: #1e2d33; --line: #29393f; --fg: #e5eef0; --muted: #92a8ae;
+  --accent: #7fd1c0; --on-accent: #0a1518; --band: rgba(127, 209, 192, 0.10); --band-strong: rgba(127, 209, 192, 0.22);
+  --warm: #e0b585; --good: #5fd6a0; --warn: #f0c75e; --bad: #ff7a6b;
+  color-scheme: dark;
+}
+
+/* Accent choices (teal is the default above) */
+:root[data-accent="blue"] { --accent: #1f5fbf; --on-accent: #ffffff; --band: rgba(31, 95, 191, 0.09); --band-strong: rgba(31, 95, 191, 0.20); }
+:root[data-accent="violet"] { --accent: #5a3fc0; --on-accent: #ffffff; --band: rgba(90, 63, 192, 0.09); --band-strong: rgba(90, 63, 192, 0.20); }
+:root[data-accent="rose"] { --accent: #b0305f; --on-accent: #ffffff; --band: rgba(176, 48, 95, 0.09); --band-strong: rgba(176, 48, 95, 0.20); }
+@media (prefers-color-scheme: dark) {
+  :root[data-accent="blue"]:not([data-theme="light"]) { --accent: #6aa9ff; --on-accent: #06182e; --band: rgba(106, 169, 255, 0.10); --band-strong: rgba(106, 169, 255, 0.22); }
+  :root[data-accent="violet"]:not([data-theme="light"]) { --accent: #b49cff; --on-accent: #1a1033; --band: rgba(180, 156, 255, 0.10); --band-strong: rgba(180, 156, 255, 0.22); }
+  :root[data-accent="rose"]:not([data-theme="light"]) { --accent: #f58fb7; --on-accent: #330a1a; --band: rgba(245, 143, 183, 0.10); --band-strong: rgba(245, 143, 183, 0.22); }
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+[hidden] { display: none !important; }
+h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
